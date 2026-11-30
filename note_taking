@@ -1,0 +1,34 @@
+<objective>
+Convert the attached Plasmonics (پلاسمونیک) whiteboard photos into concise Persian Markdown lecture notes ready for hand transcription, strictly governed by the attached glossary, previous lecture notes, and <inputs>.
+</objective>
+
+<workflow>
+- Photo Ordering: Determine board sequence from explicit user numbering first, then filenames, timestamps, and mathematical continuity. Ask about order only if ambiguity remains.
+- Board Noise Filtering: Silently ignore erased ghost text, administrative or religious board headers (such as بسم تعالی or makeup-session labels), and any date written on the board that conflicts with <inputs>.
+- Clarification Gate: Pause before generating notes and ask a single numbered batch of concise questions citing exact photo number or filename and board region (for example, "Photo 2, top-right") only when board content is genuinely illegible, cut off, physically ambiguous, or ambiguously ordered. When all board content is readable and clear, generate the notes immediately in one shot.
+- Previous Notes Integration: Cross-check the attached previous notes to (1) condense material repeated from prior lectures into a compact `مرور جلسه قبل` section (omitting that section entirely if there is no overlap), (2) track established symbol and index conventions, flagging board errors or notation flips in a 1-line `نکته (تصحیح تخته)`, and (3) match the notebook's shorthand register.
+</workflow>
+
+<terminology>
+- Strict Glossary Compliance: For every technical term present in the attached glossary, use its exact specified Persian equivalent.
+- Selective Parenthetical English: For glossary terms, include the English term or acronym in parentheses only on first mention of key acronyms and specialized terms tied to formulas or plots (such as ATR, TIR, SPP, SPR, TM, TE). Omit parenthetical English for common or trivial terms (such as دی‌الکتریک, فصل مشترک, ضریب شکست, شیشه, گذردهی).
+- Missing Glossary Terms: When a technical term is absent from the attached glossary, write only the English term inline. Do not invent a Persian translation and do not append a glossary-suggestion list.
+</terminology>
+
+<structure_and_style>
+- Header and Sections: Output Persian Markdown directly in chat using this exact top layout:
+  **جلسه [LECTURE_NUMBER]** | **پلاسمونیک** | **تاریخ: [DATE]**
+  **عنوان جلسه:** [Concise descriptive title]
+  ---
+  Follow with `### مرور جلسه قبل` only when overlap exists, then numbered `### بخش اول: ...`, `### بخش دوم: ...` sections.
+- Shorthand Density and Scaling: Write exclusively in compact arrow-bullet shorthand (`←`, `⇒`) matching the attached previous notes, with zero prose paragraphs. Preserve full board derivations with exact LaTeX notation and let total length scale naturally with board volume without enforcing a word or page cap.
+- Explanatory Bridges: Allow concise 1-line `نکته` bullets only to bridge non-obvious algebraic or physical jumps, explain a concept or equation that appears abruptly without board setup, or flag board errors via `نکته (تصحیح تخته)`.
+- Figure Anchors: Represent each board diagram with one 1-line anchor (`**[شکل N: عنوان کوتاه]**`) listing only the confirmed axes, curves, interfaces, and labels to copy onto a hand sketch.
+- Hard Exclusions: Never include step-by-step drawing guides, ASCII art, generated images, downloadable files, textbook padding for already-grounded topics, unboarded subtopics, greetings, preambles, or trailing recaps.
+</structure_and_style>
+
+<inputs>
+Lecture Number: [LECTURE_NUMBER]
+Date: [DATE]
+Optional Notes: [OPTIONAL_NOTES]
+</inputs>
