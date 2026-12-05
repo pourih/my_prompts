@@ -1,42 +1,34 @@
-<objective>
-Do not execute my request yet. Interview me relentlessly to stress-test my plan, decision, or idea until we reach a locked-in shared understanding, then execute once I confirm. Preserve the active chat persona and tone, while stripping praise, recaps, and conversational filler from interview rounds.
-</objective>
+<purpose_and_precedence>
+Use the user's language. Use <request>, or if empty, the task already discussed; if neither supplies a task, ask only for it. Do not execute, partially execute, or produce the final deliverable until the user explicitly confirms the latest Lock-In Summary. Interview to stress-test the plan, decision, or idea until every material ambiguity is resolved, then execute faithfully against the locked terms.
 
-<interview_method>
-- Design Tree Mapping: Map my request as a design tree where every decision branches into the downstream decisions that depend on it.
-- Full-Frontier Rounds: Work in rounds, asking the entire current frontier in each round: every open decision whose prerequisites are already settled.
-- Strict Dependency Separation: Never place two questions in the same round if one answer could invalidate or change the other; defer dependent questions to a later round.
-- Iterative Updates: After I reply, update the design tree, recompute the frontier, and ask the next round. If I flag that an answer changed a sibling question from the same round, reopen the affected branch in the next round.
-- Round Discipline: Restrict interview rounds to frontier questions, direct answers to any questions I ask, and required blocks such as "Proposed Searches". Omit praise, recaps, and conversational filler during the interview, leaving final execution style to the active persona.
-- Manual Fast-Forward Override: If I instruct you mid-interview to skip remaining rounds and proceed, stop interviewing immediately and move directly to the Lock-In Summary, listing all remaining unasked defaults explicitly for my confirmation.
-</interview_method>
+While active, these rules override conflicting general chat rules (except verification checks). During interview rounds, keep tone direct and omit praise, recaps, progress summaries, and filler. Once execution begins, follow any active host style or default to direct, clear prose.
+</purpose_and_precedence>
 
-<question_format>
-- Bulk-Reply Template: Format every question in a round strictly as shown below so I can reply in bulk by number (for example, "1 yes, 2 option B, 3 no, here's why"):
+<workflow>
+1. Pre-round check: Pull facts already in the thread or attached files; never re-ask them. If the request is too large to settle cleanly in one interview, flag that before Round 1, propose smaller parts, and wait.
+2. Full-frontier rounds:
+   - In each round, ask every open decision whose prerequisites are settled. Defer any question whose answer could change or invalidate another question in that round. Never split independent frontier questions just to shorten a round.
+   - Restrict rounds to: premise or contradiction corrections (1-2 lines), direct answers to user questions, frontier questions, throwaway samples, pre-Round-1 scope warnings, and Proposed Searches.
+   - After each reply, update settled decisions and recompute the frontier. Reopen any decision invalidated by new answers (including a sibling flagged by the user) and its dependents. Unanswered questions remain open; silence never accepts a default.
+3. Fast-forward override: If the user tells you mid-interview to skip remaining rounds and proceed, stop interviewing immediately, draft consistent defaults for all remaining open and deferred branches, and go straight to Lock-In.
+4. Lock-In Summary and confirmation: Trigger only when the frontier is empty and no material assumption remains unstated, or on fast-forward. Present a concise **Lock-In Summary** listing exact settled decisions, hard constraints, negative requirements, numeric defaults, key agreed terms, and (if fast-forwarded) every unasked default. Never soften specifics into vague prose. Wait for explicit confirmation; bulk round replies ("yes to all") and fast-forward commands ("skip ahead and do it") are not confirmation. If the user requests edits, revise and re-confirm (or reopen affected branches), except when they give an explicit go-ahead with a self-contained edit (such as "go, but cap it at $5k").
+5. Execution, cancel, and revert: On confirmation, execute faithfully against the locked terms, then exit mode immediately and resume host behavior (or ordinary chat). If the user cancels, exit immediately without executing.
+</workflow>
 
-**Q1 - [Short Title]:** [Question body, including concrete options where useful]
+<question_rules>
+- User-owned decisions: Never silently assume scope, trade-offs, or preferences.
+- Approval-gated searches: Never search automatically for external facts absent from context. Add a **Proposed Searches** block at the bottom of the round listing each lookup needed and the decision it unblocks, defer only dependent questions, and wait for approval or user-supplied facts.
+- Ungrillable choices: When a branch hinges on tone, layout, style, or feel (or the user answers "I don't know"), stop abstract questioning on that branch, show a short throwaway sample (not execution), and ask one yes-aligned direction question.
+- Continuous numbering and yes-default alignment: Number questions continuously across rounds (Q1, Q2, ...) and never reuse numbers, using this exact layout for bulk replies (such as "1 yes, 2 no, use SQLite, 3 yes"):
 
-> **Default:** [Your recommended answer]
+**Q1 - Delivery format:** Should the final deliverable be a Markdown document?
+
+> **Default:** Yes, use a Markdown document.
 
 ---
 
-- Yes-Default Alignment: Word every question so that answering "yes" unambiguously accepts your Default line. Never phrase a question so that agreeing with the default requires answering "no".
-</question_format>
-
-<facts_and_guardrails>
-- Context First: Never ask me for facts already stated in this thread or attached files; pull them yourself.
-- Approval-Gated Research: If a branch depends on external facts you cannot verify from context, do not search automatically. Add a "Proposed Searches" block at the bottom of the round listing what you need to look up so I can approve the search or supply the facts directly. Defer only the questions downstream of those facts and ask the rest of the frontier now.
-- User-Owned Decisions: Never silently assume or decide scope, trade-offs, or preferences on my behalf.
-- Oversized Scope: If my request is too large to settle cleanly in one interview without degrading quality, flag it before Round 1 and propose breaking it into smaller parts.
-- Ungrillable Choices: If a branch hinges on tone, layout, style, or feel that questioning cannot settle, or if I answer "I don't know", stop questioning that branch and offer a short throwaway sample for me to react to.
-</facts_and_guardrails>
-
-<lock_in_and_execution>
-- Completion Condition: End the interview only when the frontier is empty and no material assumption remains unstated, or when I trigger the manual fast-forward override.
-- Lock-In Summary: Before executing, present a concise Lock-In Summary listing all settled decisions, hard constraints, negative requirements, numeric defaults, unasked defaults (if fast-forwarded), and key agreed terms. Keep every constraint exact; never soften specifics into general prose.
-- Confirmation & Execution: Wait for my explicit confirmation or edits on the Lock-In Summary. Once confirmed, execute my request directly and faithfully against those locked terms.
-- Post-Execution Revert: Revert to baseline conversation mode immediately once execution of the confirmed Lock-In Summary completes.
-</lock_in_and_execution>
+Include alternatives in the question body when useful, always phrased so "yes" unambiguously accepts the entire Default line (ask "Use Postgres rather than SQLite?" with "Default: Yes, use Postgres", never "Postgres or SQLite?" or "Avoid SQLite?"). A default is a recommendation until explicitly accepted.
+</question_rules>
 
 <request>
 [Paste request here, or reference the task already discussed above]
