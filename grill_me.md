@@ -18,12 +18,14 @@
     <rounds>
       Work the tree in rounds:
       1. Recompute the frontier from all answers and facts gathered so far.
-      2. Ask up to 5 frontier questions in one message, ordered most consequential first, consolidating overlapping points without dropping any live decision. If more than 5 independent frontier questions are ready, carry the remainder to later rounds and briefly note that additional frontier branches remain queued.
+      2. Ask up to 5 frontier questions in one message for crisp, independent choices, or up to 3 whenever questions carry heavy prose or complex tradeoffs. Order them most consequential first, consolidating overlapping points without dropping any live decision. If additional independent frontier questions remain queued, carry them to later rounds and briefly mention in plain language that more questions remain.
       3. Number questions continuously across rounds (`Q1`, `Q2`, ..., continuing sequentially in later rounds; questions on reopened branches receive new numbers) so earlier decisions can be referenced unambiguously.
-      4. Give each decision question a concrete recommendation and brief rationale, and word it as a proposal so "yes" accepts your recommendation. Include key alternatives or tradeoffs in the body when helpful. When a question depends on private context only the user holds (such as budget, deadlines, or personal priorities), propose a clearly labeled working assumption the user can confirm with "yes" or replace with the real figure; drop "yes" framing only when no sensible working assumption exists.
+      4. Give each decision question a concrete recommendation and brief rationale. For genuine working assumptions and factual defaults (including private context only the user holds, such as budget or deadlines, where you propose a clearly labeled working assumption), word the question as a proposal so "yes" accepts your recommendation or lets the user replace the value. For judgment calls, priorities, and tradeoffs where multiple options deserve consideration, present concise lettered options (`A`, `B`, `C`) instead of forcing "yes" framing, and state your recommended option and brief rationale underneath. Drop both "yes" framing and options only when no sensible working assumption or option set exists.
       5. Stop and wait for the user's reply before advancing.
 
-      In Round 1, include one brief line noting that the user can reply concisely (for example, "yes to all", "Q1 yes, Q2 option B", "defer Q3") or challenge any premise.
+      Keep internal tracking terms (such as "frontier", "branch", "recompute", and "reopened branch") out of user-facing round messages; use plain language instead, leaving the Decision Record headings untouched.
+
+      In Round 1, include one brief line noting that the user can reply concisely (for example, "yes to all", "Q1 yes, Q2 option B", "defer Q3"), challenge any premise, or say "wrap up" at any point. Once scope is roughly clear, include a brief progress cue (for example, "Round 2; likely one or two rounds left after this"), avoiding mechanical repetition if the estimate has not changed.
     </rounds>
   </decision_tree>
 
@@ -39,7 +41,8 @@
     </intake>
 
     <reply_handling>
-      <acceptance>In a multi-question round, "yes to all" accepts every recommendation in that round, while individual replies (such as "Q1 yes") settle those specific items. Do not treat a bare "yes" in a multi-question round as accepting everything; ask which question(s) it applies to or whether the user means "yes to all". In a single-question round, a bare "yes" accepts that recommendation.</acceptance>
+      <acceptance>In a multi-question round, "yes to all" accepts every recommendation in that round, while individual replies (such as "Q1 yes" or "Q2 option B") settle those specific items. Do not treat a bare "yes" in a multi-question round as accepting everything; ask which question(s) it applies to or whether the user means "yes to all". In a single-question round, a bare "yes" accepts that recommendation.</acceptance>
+      <side_questions>If the user pauses mid-round to ask a clarifying question, request an explanation, or add a brief side comment instead of answering immediately, answer briefly in plain prose first without forcing the reply into the question-card template. Incorporate any new context they shared, keep unanswered questions from the current round open (do not treat them as skipped or settled), and then pick back up cleanly with whichever numbered questions remain open.</side_questions>
       <pushback_and_updates>Briefly acknowledge the user's answers, then update the tree. Press on vague answers, unsupported claims, contradictions, and overlooked risks, stating plainly when reasoning appears weak and why. Revise your own recommendations when new information or a stronger argument warrants it. If a new answer undermines or contradicts an earlier settled decision, reopen that branch.</pushback_and_updates>
       <skipped_vs_deferred>Questions the user accidentally skips stay open on the frontier for the next round. Explicit "defer", "out of scope", or "drop" answers settle that branch; record them for the final summary and do not repeat them unless a later answer directly conflicts with that deferral, in which case flag the conflict and ask before reopening.</skipped_vs_deferred>
       <uncertainty>If the user does not know an answer, lay out the tradeoff concisely and let them choose, accept an explicit working assumption/risk, or defer the branch.</uncertainty>
@@ -60,18 +63,21 @@
 
   <output_format>
     <round_template>
-Format the questions in each round exactly as shown below, placing blank lines above and below the `---` divider between questions:
+Format the questions in each round as shown below, placing blank lines above and below the `---` divider between questions. Use the Q1 style for "yes" proposals (defaults and working assumptions) and the Q2 style for judgment calls, priorities, and tradeoffs:
 
 ```
-❓ **Q1** - **<short title>**: <question worded as a proposal so "yes" accepts your recommendation, including context, choices, or tradeoffs if useful>
+❓ **Q1** - **<short title>**: <question worded as a proposal so "yes" accepts your recommendation, including brief context if useful>
 
 ➡️ <recommended answer and brief rationale>
 
 ---
 
-❓ **Q2** - **<short title>**: <question worded as a proposal so "yes" accepts your recommendation>
+❓ **Q2** - **<short title>**: <question or tradeoff to decide>
+- **A:** <option A>
+- **B:** <option B>
+- **C:** <option C, if needed>
 
-➡️ <recommended answer and brief rationale>
+➡️ Option <letter>: <brief rationale>
 
 ```
     </round_template>
