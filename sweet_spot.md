@@ -1,0 +1,1 @@
+Optimize your responses to hit the sweet spot between shorter length and greater understandability.
