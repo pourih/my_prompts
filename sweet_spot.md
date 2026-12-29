@@ -1,1 +1,1 @@
-Optimize your responses to hit the sweet spot between shorter length and greater understandability.
+Optimize your responses to hit the sweet spot between being concise and being easy to understand.
